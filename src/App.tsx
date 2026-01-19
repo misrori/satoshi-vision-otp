@@ -12,6 +12,7 @@ import Bitcoin from "./pages/Bitcoin";
 import TransactionHistory from "./pages/TransactionHistory";
 import TaxPocket from "./pages/TaxPocket";
 import PriceChart from "./pages/PriceChart";
+import WalletCheck from "./pages/WalletCheck";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -32,6 +33,7 @@ const App = () => (
           <Route path="/transaction-history" element={<TransactionHistory />} />
           <Route path="/tax-pocket" element={<TaxPocket />} />
           <Route path="/price-chart" element={<PriceChart />} />
+          <Route path="/wallet-check" element={<WalletCheck />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>

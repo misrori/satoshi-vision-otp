@@ -1,6 +1,6 @@
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { ArrowUpRight, ArrowDownLeft, Send, QrCode, TrendingUp, History, Wallet2 } from "lucide-react";
+import { ArrowUpRight, ArrowDownLeft, Send, QrCode, TrendingUp, History, Wallet2, ShieldCheck } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import otpLogo from "@/assets/otp-logo.png";
 import { AreaChart, Area, YAxis, ResponsiveContainer } from 'recharts';
@@ -111,12 +111,38 @@ const Wallet = () => {
           </div>
         </Card>
 
+        {/* MiCA Regulation Info Card */}
+        <Card className="p-4 mb-6 bg-blue-50 dark:bg-blue-950/30 border-blue-200 dark:border-blue-800">
+          <div className="flex items-start gap-3">
+            <ShieldCheck className="h-6 w-6 text-blue-600 dark:text-blue-400 flex-shrink-0 mt-0.5" />
+            <div>
+              <h3 className="font-semibold text-sm text-blue-900 dark:text-blue-100 mb-1">
+                MiCA Szabályozás – Tárcacím Ellenőrzés
+              </h3>
+              <p className="text-xs text-blue-700 dark:text-blue-300 leading-relaxed mb-3">
+                A 2024/1114 EU MiCA rendelet és a magyar 2024. évi LXXX. törvény értelmében a pénzügyi szolgáltatóknak 
+                kötelező ellenőrizniük a kriptoeszköz-átutalásokhoz használt tárcacímeket. Ez véd a pénzmosás és a 
+                szankcionált címekhez kapcsolódó tranzakciók ellen.
+              </p>
+              <Button 
+                size="sm" 
+                variant="outline"
+                className="bg-white dark:bg-blue-900 border-blue-300 text-blue-700 dark:text-blue-200 hover:bg-blue-100"
+                onClick={() => navigate('/wallet-check')}
+              >
+                <ShieldCheck className="h-4 w-4 mr-2" />
+                Tárcacím Ellenőrzése
+              </Button>
+            </div>
+          </div>
+        </Card>
+
         <div className="space-y-3">
           <h3 className="text-sm font-semibold text-muted-foreground uppercase tracking-wide px-1">
             Gyors Műveletek
           </h3>
           
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-3 gap-3">
             <Card 
               className="p-4 flex flex-col items-center justify-center hover:shadow-md transition-shadow cursor-pointer"
               onClick={() => navigate('/transaction-history')}
@@ -136,6 +162,14 @@ const Wallet = () => {
                   <span className="text-xs text-white font-bold">!</span>
                 </div>
               )}
+            </Card>
+
+            <Card 
+              className="p-4 flex flex-col items-center justify-center hover:shadow-md transition-shadow cursor-pointer"
+              onClick={() => navigate('/wallet-check')}
+            >
+              <ShieldCheck className="h-6 w-6 mb-2 text-primary" />
+              <p className="font-semibold text-sm">Ellenőrzés</p>
             </Card>
           </div>
         </div>
